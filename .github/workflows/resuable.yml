@@ -1,8 +1,21 @@
 name: Resuable Deploy
-on: workflow_call
+on: 
+  workflow_call:
+    inputs:
+      artifacts-name:
+        description: 'Name of the artifacts to download'
+        required: false
+        default: dist
+        type: string
 jobs: 
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Get build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifacts-name }}
+      - name: List files
+        run: ls
       - name: output deploy info
         run: echo "Deploying..."
