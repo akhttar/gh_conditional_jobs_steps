@@ -82,6 +82,6 @@ jobs:
     steps:
       - name: output report info
         run: |
-        echo: "some thing went wrong"
-        echo: "${{github}}"
+          echo "some thing went wrong"
+          echo "${{github}}"
 
